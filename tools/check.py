@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Check the Commonshub templates for mistakes Emissary would reject or silently ignore.
+
+The .hjson files are kept as strict JSON (which is valid HJSON), so no packages are needed.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+THEME = ROOT / "commonshub"
+HANDBOOK = ROOT / "commonshub-handbook"
+TOKEN = re.compile(r"^[a-z0-9-]{1,64}$")
+
+problems = []
+
+
+def check(ok, message):
+    if not ok:
+        problems.append(message)
+
+
+def load(path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        sys.exit(f"Cannot read {path.relative_to(ROOT)}: {error}")
+
+
+theme = load(THEME / "theme.hjson")
+handbook = load(HANDBOOK / "template.hjson")
+
+check(handbook.get("shareWithChildren") is True, "The handbook must set shareWithChildren, or its pages stay hidden")
+check(handbook.get("templateRole") == "folder", "The handbook's templateRole must be 'folder', or it can't hold articles")
+check("outbox" not in handbook["states"]["published"], "The handbook must not be sent to followers")
+
+# Pages
+seen = {}
+for page in theme["startupStreams"]:
+    token = page.get("token", "")
+    check(TOKEN.match(token), f"Bad page token: {token!r}")
+    check(token not in seen, f"Page listed twice: {token}")
+    parent = page.get("parentToken")
+    if parent:
+        check(parent in seen, f"{token}: its parent {parent!r} must be listed before it")
+        check("anonymous" not in page, f"{token}: a handbook page must not be public")
+    if page["templateId"] == "commonshub-handbook":
+        check("anonymous" not in page, "The handbook must not be public")
+    else:
+        check((THEME / "content" / f"{token}.md").is_file(), f"Missing content/{token}.md")
+    seen[token] = page
+
+for file in sorted((THEME / "content").glob("*")):
+    check(file.suffix == ".md" and file.stem in seen, f"content/{file.name} isn't used by any page")
+    for link in re.findall(r"\]\(/([^)#]*)\)", file.read_text(encoding="utf-8")):
+        check(link in seen, f"content/{file.name} links to a page that doesn't exist: /{link}")
+        if link in seen and not seen.get(file.stem, {}).get("parentToken"):
+            check("anonymous" in seen[link], f"content/{file.name} is public but links to a private page: /{link}")
+
+# Start pages
+for who, path in theme["startupDefaultPages"].items():
+    if not path.startswith(("/@", "/admin")):
+        check(path.lstrip("/") in seen, f"The start page for {who} doesn't exist: {path}")
+
+# Groups
+for group in theme["startupGroups"]:
+    check(TOKEN.match(group.get("token", "")), f"Bad group token: {group.get('token')!r}")
+    check(0 < len(group.get("label", "")) <= 64, f"Group label is missing or too long: {group}")
+    check(len(group.get("description", "")) <= 1024, f"Group description is too long: {group['label']}")
+
+# Checklist
+for task in theme["startupTasks"]:
+    check(len(task["value"]) <= 32, f"Checklist value is too long: {task['value']}")
+check(len(theme["startupTasks"]) <= 16, "Emissary allows at most 16 checklist items")
+
+if problems:
+    print("\n".join(f"- {problem}" for problem in problems))
+    sys.exit(1)
+
+print(f"All good: {len(seen)} pages, {len(theme['startupGroups'])} groups, {len(theme['startupTasks'])} checklist steps")

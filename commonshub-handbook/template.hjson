@@ -1,0 +1,24 @@
+{
+  "templateId": "commonshub-handbook",
+  "templateRole": "folder",
+  "category": "Special",
+  "model": "Stream",
+  "containedBy": ["top"],
+  "extends": ["folder"],
+  "label": "Team Handbook",
+  "description": "A private folder. Whoever you share it with can read every page inside.",
+  "icon": "book",
+  "childSortType": "rank",
+  "childSortDirection": "ASC",
+  "shareWithChildren": true,
+  "states": {
+    "default": {
+      "label": "Draft",
+      "description": "Visible only to the author and owners"
+    },
+    "published": {
+      "label": "Published",
+      "description": "Visible to the groups this handbook is shared with. Never sent to followers."
+    }
+  }
+}
