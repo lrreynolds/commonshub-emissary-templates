@@ -35,6 +35,14 @@ check(handbook.get("shareWithChildren") is True, "The handbook must set shareWit
 check(handbook.get("templateRole") == "folder", "The handbook's templateRole must be 'folder', or it can't hold articles")
 check("outbox" not in handbook["states"]["published"], "The handbook must not be sent to followers")
 
+# Version: the theme's name must match the newest entry in the changelog
+version = re.search(r" (v\d+\.\d+)$", theme["label"])
+newest = re.search(r"^## (v\d+\.\d+)", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.MULTILINE)
+check(version, "The theme's label must end with a version, such as v0.4")
+check(newest, "CHANGELOG.md has no version entry")
+if version and newest:
+    check(version[1] == newest[1], f"The theme says {version[1]} but the changelog says {newest[1]}")
+
 # Pages
 seen = {}
 for page in theme["startupStreams"]:
@@ -78,4 +86,4 @@ if problems:
     print("\n".join(f"- {problem}" for problem in problems))
     sys.exit(1)
 
-print(f"All good: {len(seen)} pages, {len(theme['startupGroups'])} groups, {len(theme['startupTasks'])} checklist steps")
+print(f"All good, {version[1]}: {len(seen)} pages, {len(theme['startupGroups'])} groups, {len(theme['startupTasks'])} checklist steps")

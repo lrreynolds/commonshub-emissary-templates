@@ -3,7 +3,7 @@
   "extends": ["default"],
   "isVisible": true,
   "category": "Community",
-  "label": "Commonshub Community",
+  "label": "Commonshub Community v0.4",
   "description": "A media community with starter groups, public community rules, and a private handbooks for moderators and curators.",
   "rank": 10,
   "schema": {

@@ -2,7 +2,7 @@
 
 A starter kit for new Commonshub communities running on [Emissary](https://github.com/EmissarySocial/emissary). It gives each one team groups, public community rules, and private handbooks for moderators and curators.
 
-**Status: first draft, not yet tested on a running server.** Written against Emissary `main` at `f1197c0` (13 December 2026).
+**Status: early draft. It loads on a running Emissary server, but the checks below are not finished.** Written against Emissary `main` at `f1197c0` (13 December 2026).
 
 ## What a new community gets
 
@@ -27,7 +27,7 @@ Edit the files in `commonshub/content/`. Text in `[CAPITALS]` is for each commun
 
 To add a page, create `commonshub/content/my-page.md`, then add an entry with the token `my-page` to `startupStreams` in `commonshub/theme.hjson`. The names must match. For a handbook page, add `"parentToken": "handbook"` (or `"curator-handbook"`) and leave out `"anonymous"`, which would make a page public.
 
-Then run:
+Raise the version number in the theme's `label` and add a line to `CHANGELOG.md`. Then run:
 
 ```
 python3 tools/check.py
@@ -46,7 +46,7 @@ Then restart the server, so it reads the repository. Confirm the exact address f
 
 ## Setting up a community
 
-1. Sign in as the owner and choose the **Commonshub Community** theme from the startup checklist.
+1. Sign in as the owner and choose the **Commonshub Community** theme (its version number is in the name) from the startup checklist.
 2. Work through the checklist. Create the groups before the pages.
 3. Open each handbook, choose **Edit**, then **Sharing**. Share **Team Handbook** with Moderators and Curators, and **Curator Handbook** with Curators. Until then, only the owner can see them.
 4. Fill in everything in `[CAPITALS]`, starting with the contacts in **Serious Situations**.

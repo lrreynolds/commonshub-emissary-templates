@@ -1,0 +1,23 @@
+# Changelog
+
+The version number is part of the theme's name, so you can see which version a server has loaded on its setup checklist. When you change the template, raise the number in `commonshub/theme.hjson` and add an entry here. `tools/check.py` makes sure the two match.
+
+A server shows the new number after it restarts. Communities that already added their starter pages keep the pages they have.
+
+## v0.4 (15 December 2026)
+
+- The version number now appears in the theme's name
+
+## v0.3 (15 December 2026)
+
+- Curators recommend changes, and one person makes them in the Commonshub dashboard
+- Added a request form to the curators' Start Here page
+
+## v0.2 (15 December 2026)
+
+- Added the Curator Handbook
+- Added a public Suggest a Source page
+
+## v0.1 (15 December 2026)
+
+- First draft: three groups, public pages and the Team Handbook
