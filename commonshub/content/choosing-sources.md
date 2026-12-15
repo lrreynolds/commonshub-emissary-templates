@@ -1,8 +1,8 @@
 # Choosing Sources
 
-Curators decide what people find here. A smaller library people trust is better than a large one they don't.
+What curators recommend shapes what people find here. A smaller library people trust is better than a large one they don't.
 
-## Seven questions before adding a source
+## Seven questions before recommending a source
 
 1. **Who is behind it?** Can you tell who they are and how they know what they're talking about?
 2. **Does it show its evidence?** Look for firsthand experience, named sources or data.
@@ -38,5 +38,5 @@ Tell the team if a source is a friend, employer, client or your own work. Let so
 
 1. Check it with a second, independent source.
 2. Tell the other curators.
-3. Decide together whether to add a note, remove the item or remove the source.
+3. Agree whether to ask for a note, or for the item or source to be removed. [Send the request](/curator-start).
 4. Record what you decided and why.

@@ -13,7 +13,7 @@ The people whose work we share are our best allies. Treat them the way you'd wan
 - **Don't charge people to see someone else's work** unless that person has agreed.
 - **Don't suggest they endorse us** because their work is here.
 
-If you're unsure, ask [NAME] before adding it.
+If you're unsure, ask [NAME] before recommending it.
 
 ## Saying hello
 
@@ -29,7 +29,7 @@ You don't always need permission to link to someone's public work, but telling t
 
 1. Thank them and say you'll handle it.
 2. Tell [NAME] the same day.
-3. Remove it unless there's a good reason not to, which is for the owner to decide.
+3. The owner removes it, unless there's a good reason not to.
 4. Confirm when it's done.
 
 Don't argue about whether we have the right to keep it.

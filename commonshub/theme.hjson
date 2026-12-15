@@ -65,7 +65,7 @@
   },
   "startupGroups": [
     {"token": "moderators", "label": "Moderators", "icon": "shield-check", "description": "Review comments and replies, and handle reports. Share the Team Handbook with this group."},
-    {"token": "curators", "label": "Curators", "icon": "collection-play", "description": "Choose sources and keep the media library accurate and useful. Share both handbooks with this group."},
+    {"token": "curators", "label": "Curators", "icon": "collection-play", "description": "Recommend sources and help keep the media library accurate and useful. Share both handbooks with this group."},
     {"token": "contributors", "label": "Contributors", "icon": "people", "description": "Trusted members who suggest sources or write for the community. No moderation duties."}
   ],
   "startupStreams": [

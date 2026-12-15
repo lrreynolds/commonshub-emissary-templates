@@ -22,7 +22,7 @@ We don't have to agree with a source to include it.
 
 ## What happens next
 
-A curator will look at it and reply within [TIME]. We can't add everything. If we say no, we'll try to tell you why.
+Our curators will look at it, and someone will reply within [TIME]. We can't add everything. If we say no, we'll try to tell you why.
 
 ## Something wrong with a source we have?
 

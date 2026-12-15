@@ -26,7 +26,8 @@ Record bans, appeals, removed sources and anything serious. You don't need to re
 | Stop showing an account | Two moderators, or one if it's urgent |
 | Block a whole server | An owner, after talking with moderators |
 | Appeal | Someone who didn't make the first decision, where possible |
-| Add or remove a source | A curator; two if it's disputed |
+| Recommend adding or removing a source | Two curators agree |
+| Make the change in the Commonshub dashboard | The owner, or [NAME] |
 | Change the rules | [OWNERS / THE WHOLE TEAM] |
 
 ## Protect each other

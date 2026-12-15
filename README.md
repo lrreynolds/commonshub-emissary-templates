@@ -70,6 +70,8 @@ Then restart the server, so it reads the repository. Confirm the exact address f
 - **The handbooks are shared by hand.** A theme can make a page public or leave it private, but can't share it with a group at setup. Worth asking Ben about.
 - **The Moderators group doesn't grant admin powers.** Emissary's admin pages, including server blocking, are for owners only. Comment approval is handled by Commonshub.
 
+- **The Commonshub dashboard has one user, the owner.** The handbooks assume curators send requests and one person makes the changes. Update `curator-start.md` and `working-together.md` when Emissary groups can control dashboard access.
+
 ## License
 
 To be decided before this is made public.

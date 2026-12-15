@@ -11,14 +11,14 @@ Small and regular beats big and rare. Share these out so no one carries them all
 
 ## Each month: about an hour, together
 
-- [ ] Add one or two new sources. Remove any that have gone quiet or stopped being reliable.
+- [ ] Agree on one or two new sources to add, and any to remove because they've gone quiet or stopped being reliable. [Send the requests](/curator-start) together.
 - [ ] Look at what people discussed, not just what they watched.
 - [ ] Ask whose voices are missing.
 - [ ] Agree on who does what next month.
 
 ## Every three months
 
-- [ ] Does each channel still have a clear purpose? Merge or close the ones that don't.
+- [ ] Does each channel still have a clear purpose? Suggest merging or closing the ones that don't.
 - [ ] Are our descriptions still accurate?
 - [ ] Is anything here that we no longer have permission to use?
 

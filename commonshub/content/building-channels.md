@@ -38,4 +38,8 @@ Avoid "great," "must-see" and "the best." Tell people what it is and let them de
 
 ## Check it with search
 
-Search for the question your channel is meant to answer. If nothing useful comes up, find a source that fills the gap. If the best answer comes from a source in the wrong place, move it.
+Search for the question your channel is meant to answer. If nothing useful comes up, find a source that fills the gap. If the best answer comes from a source in the wrong place, ask for it to be moved.
+
+## Making it happen
+
+Agree on the change with another curator, then [send the request](/curator-start).
