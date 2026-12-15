@@ -6,7 +6,7 @@
 
 - **Explore** the media library at [LINK TO YOUR HUB]. Search for a question and go straight to the moment someone answers it.
 - **Join the conversation** using the Mastodon or Bluesky account you already have.
-- **Suggest a source** we should include: [HOW TO SUGGEST ONE].
+- **[Suggest a source](/suggest-a-source)** we should include.
 
 ## Before you comment
 

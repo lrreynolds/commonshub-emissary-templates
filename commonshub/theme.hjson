@@ -4,7 +4,7 @@
   "isVisible": true,
   "category": "Community",
   "label": "Commonshub Community",
-  "description": "A media community with starter groups, public community rules, and a private handbook for moderators and curators.",
+  "description": "A media community with starter groups, public community rules, and a private handbooks for moderators and curators.",
   "rank": 10,
   "schema": {
     "type": "object",
@@ -54,7 +54,7 @@
   "startupTasks": [
     {"label": "Name and Logo", "description": "Set your community's name, description and images.", "href": "/admin/domain/index", "value": "/admin/domain"},
     {"label": "Create the Team Groups", "description": "Adds Moderators, Curators and Contributors.", "href": "/startup/groups", "value": "/admin/groups"},
-    {"label": "Add the Starter Pages", "description": "Adds your welcome page, community rules and a private Team Handbook. Afterwards, open the handbook, choose Edit, then Sharing, and add your team's groups.", "href": "/startup/content", "value": "/startup/content"},
+    {"label": "Add the Starter Pages", "description": "Adds your public pages and two private handbooks. Afterwards, open each handbook, choose Edit, then Sharing. Share Team Handbook with Moderators and Curators, and Curator Handbook with Curators.", "href": "/startup/content", "value": "/startup/content"},
     {"label": "Choose Who Can Join", "description": "Decide whether accounts are for your team only, by invitation, or open to anyone.", "href": "/admin/domain/signup", "value": "/admin/domain/signup"},
     {"label": "Block Known Problems (Optional)", "description": "Block or mute servers, people or hashtags you already know you don't want.", "href": "/admin/rules", "value": "/admin/rules"}
   ],
@@ -65,20 +65,27 @@
   },
   "startupGroups": [
     {"token": "moderators", "label": "Moderators", "icon": "shield-check", "description": "Review comments and replies, and handle reports. Share the Team Handbook with this group."},
-    {"token": "curators", "label": "Curators", "icon": "collection-play", "description": "Choose sources and keep the media library accurate and useful. Share the Team Handbook with this group."},
+    {"token": "curators", "label": "Curators", "icon": "collection-play", "description": "Choose sources and keep the media library accurate and useful. Share both handbooks with this group."},
     {"token": "contributors", "label": "Contributors", "icon": "people", "description": "Trusted members who suggest sources or write for the community. No moderation duties."}
   ],
   "startupStreams": [
     {"templateId": "article-markdown", "token": "home", "label": "Welcome", "rank": 1, "stateId": "published", "anonymous": "viewer"},
     {"templateId": "article-markdown", "token": "community-rules", "label": "Community Rules", "rank": 2, "stateId": "published", "anonymous": "viewer"},
     {"templateId": "article-markdown", "token": "how-we-moderate", "label": "How We Moderate", "rank": 3, "stateId": "published", "anonymous": "viewer"},
-    {"templateId": "commonshub-handbook", "token": "handbook", "label": "Team Handbook", "rank": 4, "stateId": "published"},
+    {"templateId": "article-markdown", "token": "suggest-a-source", "label": "Suggest a Source", "rank": 4, "stateId": "published", "anonymous": "viewer"},
+    {"templateId": "commonshub-handbook", "token": "handbook", "label": "Team Handbook", "rank": 5, "stateId": "published"},
     {"templateId": "article-markdown", "token": "first-week", "label": "Your First Week", "rank": 1, "stateId": "published", "parentToken": "handbook"},
     {"templateId": "article-markdown", "token": "moderation-guide", "label": "Approve, Hold or Hide", "rank": 2, "stateId": "published", "parentToken": "handbook"},
     {"templateId": "article-markdown", "token": "reply-templates", "label": "Reply Templates", "rank": 3, "stateId": "published", "parentToken": "handbook"},
     {"templateId": "article-markdown", "token": "serious-situations", "label": "Serious Situations", "rank": 4, "stateId": "published", "parentToken": "handbook"},
-    {"templateId": "article-markdown", "token": "curator-guide", "label": "Choosing Sources", "rank": 5, "stateId": "published", "parentToken": "handbook"},
-    {"templateId": "article-markdown", "token": "working-together", "label": "Working as a Team", "rank": 6, "stateId": "published", "parentToken": "handbook"}
+    {"templateId": "article-markdown", "token": "working-together", "label": "Working as a Team", "rank": 5, "stateId": "published", "parentToken": "handbook"},
+    {"templateId": "commonshub-handbook", "token": "curator-handbook", "label": "Curator Handbook", "rank": 6, "stateId": "published"},
+    {"templateId": "article-markdown", "token": "curator-start", "label": "Start Here", "rank": 1, "stateId": "published", "parentToken": "curator-handbook"},
+    {"templateId": "article-markdown", "token": "choosing-sources", "label": "Choosing Sources", "rank": 2, "stateId": "published", "parentToken": "curator-handbook"},
+    {"templateId": "article-markdown", "token": "building-channels", "label": "Building Channels", "rank": 3, "stateId": "published", "parentToken": "curator-handbook"},
+    {"templateId": "article-markdown", "token": "starting-conversations", "label": "Starting Conversations", "rank": 4, "stateId": "published", "parentToken": "curator-handbook"},
+    {"templateId": "article-markdown", "token": "curator-routine", "label": "A Curator's Routine", "rank": 5, "stateId": "published", "parentToken": "curator-handbook"},
+    {"templateId": "article-markdown", "token": "working-with-creators", "label": "Working with Creators", "rank": 6, "stateId": "published", "parentToken": "curator-handbook"}
   ],
   "defaultFolders": [
     {"label": "Community"},

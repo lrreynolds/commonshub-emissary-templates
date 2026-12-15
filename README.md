@@ -1,14 +1,15 @@
 # Commonshub templates for Emissary
 
-A starter kit for new Commonshub communities running on [Emissary](https://github.com/EmissarySocial/emissary). It gives each one team groups, public community rules, and a private handbook for moderators and curators.
+A starter kit for new Commonshub communities running on [Emissary](https://github.com/EmissarySocial/emissary). It gives each one team groups, public community rules, and private handbooks for moderators and curators.
 
 **Status: first draft, not yet tested on a running server.** Written against Emissary `main` at `f1197c0` (13 December 2026).
 
 ## What a new community gets
 
 - **Groups:** Moderators, Curators, Contributors. (Owner is already built into Emissary.)
-- **Public pages:** Welcome, Community Rules, How We Moderate
-- **Private Team Handbook:** Your First Week, Approve Hold or Hide, Reply Templates, Serious Situations, Choosing Sources, Working as a Team
+- **Public pages:** Welcome, Community Rules, How We Moderate, Suggest a Source
+- **Private Team Handbook** (moderators and curators): Your First Week, Approve Hold or Hide, Reply Templates, Serious Situations, Working as a Team
+- **Private Curator Handbook** (curators): Start Here, Choosing Sources, Building Channels, Starting Conversations, A Curator's Routine, Working with Creators
 - **A five-step setup checklist** for the owner
 
 ## What's in this repository
@@ -24,7 +25,7 @@ A starter kit for new Commonshub communities running on [Emissary](https://githu
 
 Edit the files in `commonshub/content/`. Text in `[CAPITALS]` is for each community to fill in.
 
-To add a page, create `commonshub/content/my-page.md`, then add an entry with the token `my-page` to `startupStreams` in `commonshub/theme.hjson`. The names must match. For a handbook page, add `"parentToken": "handbook"` and leave out `"anonymous"`, which would make a page public.
+To add a page, create `commonshub/content/my-page.md`, then add an entry with the token `my-page` to `startupStreams` in `commonshub/theme.hjson`. The names must match. For a handbook page, add `"parentToken": "handbook"` (or `"curator-handbook"`) and leave out `"anonymous"`, which would make a page public.
 
 Then run:
 
@@ -47,7 +48,7 @@ Then restart the server, so it reads the repository. Confirm the exact address f
 
 1. Sign in as the owner and choose the **Commonshub Community** theme from the startup checklist.
 2. Work through the checklist. Create the groups before the pages.
-3. Open **Team Handbook**, choose **Edit**, then **Sharing**, and add Moderators and Curators. Until then, only the owner can see it.
+3. Open each handbook, choose **Edit**, then **Sharing**. Share **Team Handbook** with Moderators and Curators, and **Curator Handbook** with Curators. Until then, only the owner can see them.
 4. Fill in everything in `[CAPITALS]`, starting with the contacts in **Serious Situations**.
 5. Optional: under **Encrypted Messaging** in the server settings, turn it on for Moderators and Curators.
 
@@ -55,17 +56,18 @@ Then restart the server, so it reads the repository. Confirm the exact address f
 
 - [ ] The server starts with no template errors
 - [ ] The theme appears and the checklist completes
-- [ ] Three groups and ten pages are created, with the right text
-- [ ] A signed-out visitor sees the three public pages and **cannot open the handbook or any page in it, even by direct link**
-- [ ] A Contributor cannot open the handbook
-- [ ] After sharing, a Moderator can open the handbook and all six pages
+- [ ] Three groups, two handbooks and fifteen pages are created, with the right text
+- [ ] A signed-out visitor sees the four public pages and **cannot open either handbook or any page in them, even by direct link**
+- [ ] A Contributor cannot open either handbook
+- [ ] After sharing, a Moderator can open the Team Handbook and its five pages, but not the Curator Handbook
+- [ ] After sharing, a Curator can open both handbooks
 - [ ] After removing the share, the Moderator can't
-- [ ] Publishing the handbook sends nothing to followers
+- [ ] Publishing the handbooks sends nothing to followers
 - [ ] Handbook pages don't appear in search or feeds for people without access
 
 ## Known limits
 
-- **The handbook is shared by hand.** A theme can make a page public or leave it private, but can't share it with a group at setup. Worth asking Ben about.
+- **The handbooks are shared by hand.** A theme can make a page public or leave it private, but can't share it with a group at setup. Worth asking Ben about.
 - **The Moderators group doesn't grant admin powers.** Emissary's admin pages, including server blocking, are for owners only. Comment approval is handled by Commonshub.
 
 ## License
