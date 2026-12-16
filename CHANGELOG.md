@@ -4,13 +4,6 @@ The version number is part of the theme's name, so you can see which version a s
 
 A server shows the new number after it restarts. Communities that already added their starter pages keep the pages they have.
 
-## v0.6 (15 December 2026)
-
-- Looks like the hub page: its light and dark colors, font and rounded corners
-- The community's logo and name appear in the top menu
-- New Hub Address setting, which adds a Community Hub link to the top menu
-- Reaches existing communities after a restart, with no reset needed
-
 ## v0.5 (15 December 2026)
 
 - Fixed: "Add the Starter Pages" stopped after the four public pages, because the handbook folders had no layout

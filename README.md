@@ -18,8 +18,6 @@ A starter kit for new Commonshub communities running on [Emissary](https://githu
 |---|---|
 | `commonshub/` | The theme: checklist, groups and the list of starter pages |
 | `commonshub/content/` | The text of each page, in Markdown. **Most editing happens here.** |
-| `commonshub/stylesheet/` | The hub look, for light and dark |
-| `commonshub/navigation.html`, `includes-head.html` | Emissary's own files, with small additions noted at the top |
 | `commonshub-handbook/` | The private folder type. Sharing it shares every page inside. |
 | `tools/check.py` | Checks for mistakes before you publish a change |
 
