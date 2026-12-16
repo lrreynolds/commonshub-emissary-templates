@@ -8,7 +8,37 @@
 <link rel="stylesheet" href="/.themes/global/stylesheet?v=010" rel="preload">
 <link rel="stylesheet" href="/.themes/default/stylesheet?v=006" rel="preload">
 <!-- The hub look. Raise v whenever the stylesheet changes, because browsers keep it for an hour. -->
-<link rel="stylesheet" href="/.themes/commonshub/stylesheet?v=0.8">
+<link rel="stylesheet" href="/.themes/commonshub/stylesheet?v=0.9">
+
+<!-- Light or Dark setting. Emissary's styles only follow the visitor's device, so when the owner picks
+     one, this switches every dark rule on or off before the page is drawn. -->
+{{- $colorMode := .ThemeData "colorMode" -}}
+{{- if eq "Dark" $colorMode -}}
+<meta name="color-scheme" content="dark">
+{{- else if eq "Light" $colorMode -}}
+<meta name="color-scheme" content="light">
+{{- end }}
+<script>
+(function () {
+	var meta = document.querySelector("meta[name='color-scheme']");
+	if (!meta) { return; }
+	var mode = meta.content;
+	function update(rules) {
+		for (var i = 0; i < rules.length; i++) {
+			var rule = rules[i];
+			if (rule.media && rule.media.mediaText.indexOf("prefers-color-scheme") >= 0) {
+				rule.media.mediaText = rule.media.mediaText.replace(/prefers-color-scheme:\s*(dark|light)/g, function (all, name) {
+					return name === mode ? "min-width: 0px" : "max-width: 0px";
+				});
+			}
+			if (rule.cssRules) { update(rule.cssRules); }
+		}
+	}
+	for (var i = 0; i < document.styleSheets.length; i++) {
+		try { update(document.styleSheets[i].cssRules); } catch (error) { /* another site's stylesheet */ }
+	}
+})();
+</script>
 
 <!-- Custom Stylesheet -->
 {{- $stylesheet := .ThemeData "stylesheet" -}}

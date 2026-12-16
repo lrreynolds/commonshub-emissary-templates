@@ -5,7 +5,7 @@
   ],
   "isVisible": true,
   "category": "Community",
-  "label": "Commonshub Community v0.8",
+  "label": "Commonshub Community v0.9",
   "description": "A media community with starter groups, public community rules, and private handbooks for moderators and curators.",
   "rank": 10,
   "schema": {
@@ -44,6 +44,15 @@
             "format": "url",
             "maxLength": 512
           },
+          "colorMode": {
+            "type": "string",
+            "enum": [
+              "Device",
+              "Dark",
+              "Light"
+            ],
+            "default": "Device"
+          },
           "stylesheet": {
             "type": "string",
             "format": "css",
@@ -80,6 +89,15 @@
             "label": "Hub Address",
             "path": "themeData.hubUrl",
             "description": "The full address of your hub page, starting with https://. Adds a Community Hub link to the top menu. Leave blank for no link."
+          },
+          {
+            "type": "select",
+            "label": "Light or Dark",
+            "path": "themeData.colorMode",
+            "description": "Choose the same one as your hub page. Device follows each visitor's own light or dark setting.",
+            "options": {
+              "enum": "Device,Dark,Light"
+            }
           }
         ]
       },

@@ -2,7 +2,8 @@
 
    Colors come from hub/DESIGN.hub.md in commons-platform. Emissary draws almost everything from its
    gray and blue scales, so this file replaces those scales instead of restyling each part.
-   Like the rest of Emissary, it follows the visitor's light or dark setting. */
+   It follows the visitor's light or dark setting, unless the owner picks one in the Light or Dark
+   setting. The script in includes-head.html does that by switching the dark rules on or off. */
 
 /* ---------- Light ---------- */
 :root {
