@@ -9,6 +9,7 @@ A server shows the new number after it restarts. Communities that already added 
 - Discover Together public card archive and three reusable visual-editor article starters.
 - Private curator guide; member submissions handled manually pending permission validation.
 - Existing communities add the folder manually; no automatic migration.
+- Publishing and sharing are separate steps; the curator guide explains both.
 
 ## v0.9 (16 December 2026)
 
