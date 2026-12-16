@@ -43,6 +43,9 @@ check(newest, "CHANGELOG.md has no version entry")
 if version and newest:
     check(version[1] == newest[1], f"The theme says {version[1]} but the changelog says {newest[1]}")
 
+    head = (THEME / "includes-head.html").read_text(encoding="utf-8")
+    check(f"stylesheet?v={version[1][1:]}" in head, f"includes-head.html must load the stylesheet with ?v={version[1][1:]}, or browsers keep the old look")
+
 # Pages
 seen = {}
 for page in theme["startupStreams"]:
