@@ -7,7 +7,7 @@ A starter kit for new Commonshub communities running on [Emissary](https://githu
 ## What a new community gets
 
 - **Groups:** Moderators, Curators, Contributors. (Owner is already built into Emissary.)
-- **Public pages:** Welcome, Community Rules, How We Moderate, Suggest a Source
+- **Public pages:** Welcome, What's New, Get Involved, Community Rules, How We Moderate, Suggest a Source
 - **Private Team Handbook** (moderators and curators): Your First Week, Approve Hold or Hide, Reply Templates, Serious Situations, Working as a Team
 - **Private Curator Handbook** (curators): Start Here, Choosing Sources, Building Channels, Starting Conversations, A Curator's Routine, Working with Creators
 - **A five-step setup checklist** for the owner
@@ -58,8 +58,8 @@ Then restart the server, so it reads the repository. Confirm the exact address f
 
 - [ ] The server starts with no template errors
 - [ ] The theme appears and the checklist completes
-- [ ] Three groups, two handbooks and fifteen pages are created, with the right text
-- [ ] A signed-out visitor sees the four public pages and **cannot open either handbook or any page in them, even by direct link**
+- [ ] Three groups, two handbooks and seventeen pages are created, with the right text
+- [ ] A signed-out visitor sees the six public pages and **cannot open either handbook or any page in them, even by direct link**
 - [ ] A Contributor cannot open either handbook
 - [ ] After sharing, a Moderator can open the Team Handbook and its five pages, but not the Curator Handbook
 - [ ] After sharing, a Curator can open both handbooks
@@ -77,3 +77,7 @@ Then restart the server, so it reads the repository. Confirm the exact address f
 ## License
 
 To be decided before this is made public.
+
+### Front-of-house setup (v0.7)
+
+What's New uses the native public Folder with Cards layout. Owners can add visual-editor articles and explicitly publish them for public viewing. Check anonymous visibility of each article. Get Involved uses the existing registration navigation and source suggestion page; replace contact placeholders before launch. Existing communities can create these pages manually without resetting their handbooks.
