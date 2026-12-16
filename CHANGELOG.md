@@ -4,6 +4,24 @@ The version number is part of the theme's name, so you can see which version a s
 
 A server shows the new number after it restarts. Communities that already added their starter pages keep the pages they have.
 
+## v0.8 (16 December 2026)
+
+- Fixed: v0.6 and v0.7 failed to load, because Emissary damaged one line of the top menu while shrinking the HTML
+- `tools/check.py` now catches this kind of line
+
+## v0.7 (15 December 2026)
+
+- Add a public What's New folder using native Emissary cards and publishing.
+- Add a public Get Involved page linking existing participation resources.
+- Preserve private handbook configuration. Existing communities need manual page creation.
+
+## v0.6 (15 December 2026)
+
+- Looks like the hub page: its light and dark colors, font and rounded corners
+- The community's logo and name appear in the top menu
+- New Hub Address setting, which adds a Community Hub link to the top menu
+- Reaches existing communities after a restart, with no reset needed
+
 ## v0.5 (15 December 2026)
 
 - Fixed: "Add the Starter Pages" stopped after the four public pages, because the handbook folders had no layout

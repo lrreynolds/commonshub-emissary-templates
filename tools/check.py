@@ -43,6 +43,22 @@ check(newest, "CHANGELOG.md has no version entry")
 if version and newest:
     check(version[1] == newest[1], f"The theme says {version[1]} but the changelog says {newest[1]}")
 
+    head = (THEME / "includes-head.html").read_text(encoding="utf-8")
+    check(f"stylesheet?v={version[1][1:]}" in head, f"includes-head.html must load the stylesheet with ?v={version[1][1:]}, or browsers keep the old look")
+
+# Emissary shrinks the HTML before it reads the {{ }} parts, and that damages quotes and
+# capital letters inside a tag. {{if $icon}} is safe there; {{if ne "" $icon}} is not.
+ACTION = re.compile(r"\{\{.*?\}\}", re.DOTALL)
+TAG = re.compile(r"<[a-zA-Z](?:\{\{.*?\}\}|\"(?:\{\{.*?\}\}|[^\"])*\"|'(?:\{\{.*?\}\}|[^'])*'|[^>\"'])*>", re.DOTALL)
+for file in sorted(THEME.glob("*.html")) + sorted(HANDBOOK.glob("*.html")):
+    html = re.sub(r"<!--.*?-->", "", file.read_text(encoding="utf-8"), flags=re.DOTALL)
+    for tag in TAG.findall(html):
+        for action in ACTION.findall(tag):
+            check('"' not in action and "'" not in action, f"{file.name}: move the quotes in {action} out of the HTML tag, or Emissary can't load the theme")
+        outside = re.sub(r"\"(?:\{\{.*?\}\}|[^\"])*\"", "", tag, flags=re.DOTALL)
+        for action in ACTION.findall(outside):
+            check(action == action.lower(), f"{file.name}: {action} sits between attributes, where Emissary makes it lowercase")
+
 # Pages
 seen = {}
 for page in theme["startupStreams"]:
@@ -53,7 +69,9 @@ for page in theme["startupStreams"]:
     if parent:
         check(parent in seen, f"{token}: its parent {parent!r} must be listed before it")
         check("anonymous" not in page, f"{token}: a handbook page must not be public")
-    if page["templateId"] == "commonshub-handbook":
+    if page["templateId"] == "folder":
+        check(page.get("data.format") in ("CARDS", "TABLE", "COLUMNS"), f"{token}: a folder needs data.format")
+    elif page["templateId"] == "commonshub-handbook":
         check("anonymous" not in page, "The handbook must not be public")
         check(page.get("data.format") in ("CARDS", "TABLE", "COLUMNS"), f"{token}: a folder needs data.format, or Emissary stops adding pages")
     else:
