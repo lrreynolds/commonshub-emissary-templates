@@ -1,0 +1,43 @@
+{
+  "templateId": "commonshub-join-conversation",
+  "extends": [
+    "article-editorjs"
+  ],
+  "category": "Community",
+  "label": "Join the Conversation",
+  "description": "Highlight a worthwhile existing discussion.",
+  "icon": "article",
+  "containedBy": [
+    "folder"
+  ],
+  "actions": {
+    "create": {
+      "roles": [
+        "author",
+        "editor"
+      ],
+      "steps": [
+        {
+          "do": "set-data",
+          "values": {
+            "label": "New Join the Conversation",
+            "content.format": "EDITORJS",
+            "content.raw": "{\"blocks\":[{\"type\":\"header\",\"data\":{\"text\":\"Join the conversation\",\"level\":2}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[Introduce the discussion and why it matters]\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[Link to the relevant media moment or public discussion]\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[Invite a constructive contribution]\"}}]}",
+            "data.width": "FULL"
+          }
+        },
+        {
+          "do": "set-state",
+          "state": "default"
+        },
+        {
+          "do": "save"
+        },
+        {
+          "do": "forward-to",
+          "url": "/{{.StreamID}}/edit"
+        }
+      ]
+    }
+  }
+}
