@@ -56,7 +56,9 @@ for page in theme["startupStreams"]:
     if parent:
         check(parent in seen, f"{token}: its parent {parent!r} must be listed before it")
         check("anonymous" not in page, f"{token}: a handbook page must not be public")
-    if page["templateId"] == "commonshub-handbook":
+    if page["templateId"] == "folder":
+        check(page.get("data.format") in ("CARDS", "TABLE", "COLUMNS"), f"{token}: a folder needs data.format")
+    elif page["templateId"] == "commonshub-handbook":
         check("anonymous" not in page, "The handbook must not be public")
         check(page.get("data.format") in ("CARDS", "TABLE", "COLUMNS"), f"{token}: a folder needs data.format, or Emissary stops adding pages")
     else:
