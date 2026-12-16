@@ -4,6 +4,12 @@ The version number is part of the theme's name, so you can see which version a s
 
 A server shows the new number after it restarts. Communities that already added their starter pages keep the pages they have.
 
+## v0.10 (16 December 2026)
+
+- Discover Together public card archive and three reusable visual-editor article starters.
+- Private curator guide; member submissions handled manually pending permission validation.
+- Existing communities add the folder manually; no automatic migration.
+
 ## v0.9 (16 December 2026)
 
 - New Light or Dark setting, so the site can match the hub page instead of following each visitor's device
