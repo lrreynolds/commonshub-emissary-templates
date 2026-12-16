@@ -5,7 +5,7 @@
   ],
   "isVisible": true,
   "category": "Community",
-  "label": "Commonshub Community v0.9",
+  "label": "Commonshub Community v0.10",
   "description": "A media community with starter groups, public community rules, and private handbooks for moderators and curators.",
   "rank": 10,
   "schema": {
@@ -235,10 +235,20 @@
       "summary": "Recommendations, community news and opportunities to take part."
     },
     {
+      "templateId": "folder",
+      "token": "discover-together",
+      "label": "Discover Together",
+      "rank": 3,
+      "stateId": "published",
+      "anonymous": "viewer",
+      "data.format": "CARDS",
+      "summary": "Featured questions, member discoveries and conversations worth joining."
+    },
+    {
       "templateId": "article-markdown",
       "token": "get-involved",
       "label": "Get Involved",
-      "rank": 3,
+      "rank": 4,
       "stateId": "published",
       "anonymous": "viewer"
     },
@@ -246,7 +256,7 @@
       "templateId": "article-markdown",
       "token": "community-rules",
       "label": "Community Rules",
-      "rank": 4,
+      "rank": 5,
       "stateId": "published",
       "anonymous": "viewer"
     },
@@ -254,7 +264,7 @@
       "templateId": "article-markdown",
       "token": "how-we-moderate",
       "label": "How We Moderate",
-      "rank": 5,
+      "rank": 6,
       "stateId": "published",
       "anonymous": "viewer"
     },
@@ -262,7 +272,7 @@
       "templateId": "article-markdown",
       "token": "suggest-a-source",
       "label": "Suggest a Source",
-      "rank": 6,
+      "rank": 7,
       "stateId": "published",
       "anonymous": "viewer"
     },
@@ -270,7 +280,7 @@
       "templateId": "commonshub-handbook",
       "token": "handbook",
       "label": "Team Handbook",
-      "rank": 7,
+      "rank": 8,
       "stateId": "published",
       "data.format": "CARDS"
     },
@@ -318,7 +328,7 @@
       "templateId": "commonshub-handbook",
       "token": "curator-handbook",
       "label": "Curator Handbook",
-      "rank": 8,
+      "rank": 9,
       "stateId": "published",
       "data.format": "CARDS"
     },
@@ -367,6 +377,14 @@
       "token": "working-with-creators",
       "label": "Working with Creators",
       "rank": 6,
+      "stateId": "published",
+      "parentToken": "curator-handbook"
+    },
+    {
+      "templateId": "article-markdown",
+      "token": "editorial-discoveries",
+      "label": "Discover Together",
+      "rank": 7,
       "stateId": "published",
       "parentToken": "curator-handbook"
     }
