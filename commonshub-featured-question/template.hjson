@@ -1,0 +1,43 @@
+{
+  "templateId": "commonshub-featured-question",
+  "extends": [
+    "article-editorjs"
+  ],
+  "category": "Community",
+  "label": "Featured Question",
+  "description": "Illustrated question with a selected media moment.",
+  "icon": "article",
+  "containedBy": [
+    "folder"
+  ],
+  "actions": {
+    "create": {
+      "roles": [
+        "author",
+        "editor"
+      ],
+      "steps": [
+        {
+          "do": "set-data",
+          "values": {
+            "label": "New Featured Question",
+            "content.format": "EDITORJS",
+            "content.raw": "{\"blocks\":[{\"type\":\"header\",\"data\":{\"text\":\"Today's question\",\"level\":2}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[Enter the tested search question]\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[Introduce the topic and why it matters]\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[Link Watch & Explore to the selected Commonshub moment]\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[Invite readers to share their perspectives]\"}}]}",
+            "data.width": "FULL"
+          }
+        },
+        {
+          "do": "set-state",
+          "state": "default"
+        },
+        {
+          "do": "save"
+        },
+        {
+          "do": "forward-to",
+          "url": "/{{.StreamID}}/edit"
+        }
+      ]
+    }
+  }
+}
