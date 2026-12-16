@@ -1,0 +1,43 @@
+{
+  "templateId": "commonshub-community-discovery",
+  "extends": [
+    "article-editorjs"
+  ],
+  "category": "Community",
+  "label": "Community Discovery",
+  "description": "Publish an approved member discovery.",
+  "icon": "article",
+  "containedBy": [
+    "folder"
+  ],
+  "actions": {
+    "create": {
+      "roles": [
+        "author",
+        "editor"
+      ],
+      "steps": [
+        {
+          "do": "set-data",
+          "values": {
+            "label": "New Community Discovery",
+            "content.format": "EDITORJS",
+            "content.raw": "{\"blocks\":[{\"type\":\"header\",\"data\":{\"text\":\"What we discovered\",\"level\":2}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[Credit the contributor with permission]\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[What question did they ask?]\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[What did they discover?]\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[Link to the Watch or Explore URL]\"}}]}",
+            "data.width": "FULL"
+          }
+        },
+        {
+          "do": "set-state",
+          "state": "default"
+        },
+        {
+          "do": "save"
+        },
+        {
+          "do": "forward-to",
+          "url": "/{{.StreamID}}/edit"
+        }
+      ]
+    }
+  }
+}
