@@ -90,6 +90,27 @@ for who, path in theme["startupDefaultPages"].items():
     if not path.startswith(("/@", "/admin")):
         check(path.lstrip("/") in seen, f"The start page for {who} doesn't exist: {path}")
 
+# Article starters: every other template folder in this repository
+for file in sorted(ROOT.glob("commonshub-*/template.hjson")):
+    name = file.parent.name
+    if file.parent == HANDBOOK:
+        continue
+    starter = load(file)
+    check(starter.get("templateId") == name, f"{name}: templateId must match the folder's name")
+    check(starter.get("extends") == ["article-editorjs"], f"{name}: must extend article-editorjs")
+    check(starter.get("tagPaths") == ["data.tags"], f"{name}: needs tagPaths, or Emissary ignores its hashtags")
+    for step in starter.get("actions", {}).get("create", {}).get("steps", []):
+        if step.get("do") == "set-state":
+            check(step.get("state") == "default", f"{name}: a new article must start as a draft")
+        raw = step.get("values", {}).get("content.raw")
+        if raw is not None:
+            try:
+                blocks = json.loads(raw)["blocks"]
+            except (ValueError, KeyError, TypeError):
+                check(False, f"{name}: the starter text isn't valid, so the editor would open empty")
+            else:
+                check(all(b.get("type") in ("header", "paragraph", "list", "image", "quote", "code") for b in blocks), f"{name}: uses a block the editor doesn't have")
+
 # Groups
 for group in theme["startupGroups"]:
     check(TOKEN.match(group.get("token", "")), f"Bad group token: {group.get('token')!r}")

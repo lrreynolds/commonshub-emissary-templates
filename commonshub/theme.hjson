@@ -383,7 +383,7 @@
     {
       "templateId": "article-markdown",
       "token": "editorial-discoveries",
-      "label": "Discover Together",
+      "label": "Running Discover Together",
       "rank": 7,
       "stateId": "published",
       "parentToken": "curator-handbook"

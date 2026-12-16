@@ -3,6 +3,9 @@
   "extends": [
     "article-editorjs"
   ],
+  "tagPaths": [
+    "data.tags"
+  ],
   "category": "Community",
   "label": "Featured Question",
   "description": "Illustrated question with a selected media moment.",
