@@ -3,8 +3,8 @@
   "extends": ["default"],
   "isVisible": true,
   "category": "Community",
-  "label": "Commonshub Community v0.4",
-  "description": "A media community with starter groups, public community rules, and a private handbooks for moderators and curators.",
+  "label": "Commonshub Community v0.5",
+  "description": "A media community with starter groups, public community rules, and private handbooks for moderators and curators.",
   "rank": 10,
   "schema": {
     "type": "object",
@@ -12,7 +12,7 @@
       "iconId": {"type": "string", "format": "objectId"},
       "iconUrl": {"type": "string", "format": "url"},
       "label": {"type": "string", "maxLength": 100, "required": true},
-      "description": {"type": "string", "maxLength": 100},
+      "description": {"type": "string", "maxLength": 1024},
       "themeId": {"type": "string", "maxLength": 100},
       "registrationId": {"type": "string", "maxLength": 100},
       "themeData": {
@@ -31,7 +31,7 @@
         "label": "Description",
         "children": [
           {"type": "text", "label": "Community Name", "path": "label", "description": "The name visitors will see."},
-          {"type": "textarea", "label": "Description", "path": "description", "description": "One sentence about what this community is for (100 characters or fewer).", "options": {"rows": 3}}
+          {"type": "textarea", "label": "Description", "path": "description", "description": "A few sentences about what this community is for (1,000 characters or fewer).", "options": {"rows": 3}}
         ]
       },
       {
@@ -73,13 +73,13 @@
     {"templateId": "article-markdown", "token": "community-rules", "label": "Community Rules", "rank": 2, "stateId": "published", "anonymous": "viewer"},
     {"templateId": "article-markdown", "token": "how-we-moderate", "label": "How We Moderate", "rank": 3, "stateId": "published", "anonymous": "viewer"},
     {"templateId": "article-markdown", "token": "suggest-a-source", "label": "Suggest a Source", "rank": 4, "stateId": "published", "anonymous": "viewer"},
-    {"templateId": "commonshub-handbook", "token": "handbook", "label": "Team Handbook", "rank": 5, "stateId": "published"},
+    {"templateId": "commonshub-handbook", "token": "handbook", "label": "Team Handbook", "rank": 5, "stateId": "published", "data.format": "CARDS"},
     {"templateId": "article-markdown", "token": "first-week", "label": "Your First Week", "rank": 1, "stateId": "published", "parentToken": "handbook"},
     {"templateId": "article-markdown", "token": "moderation-guide", "label": "Approve, Hold or Hide", "rank": 2, "stateId": "published", "parentToken": "handbook"},
     {"templateId": "article-markdown", "token": "reply-templates", "label": "Reply Templates", "rank": 3, "stateId": "published", "parentToken": "handbook"},
     {"templateId": "article-markdown", "token": "serious-situations", "label": "Serious Situations", "rank": 4, "stateId": "published", "parentToken": "handbook"},
     {"templateId": "article-markdown", "token": "working-together", "label": "Working as a Team", "rank": 5, "stateId": "published", "parentToken": "handbook"},
-    {"templateId": "commonshub-handbook", "token": "curator-handbook", "label": "Curator Handbook", "rank": 6, "stateId": "published"},
+    {"templateId": "commonshub-handbook", "token": "curator-handbook", "label": "Curator Handbook", "rank": 6, "stateId": "published", "data.format": "CARDS"},
     {"templateId": "article-markdown", "token": "curator-start", "label": "Start Here", "rank": 1, "stateId": "published", "parentToken": "curator-handbook"},
     {"templateId": "article-markdown", "token": "choosing-sources", "label": "Choosing Sources", "rank": 2, "stateId": "published", "parentToken": "curator-handbook"},
     {"templateId": "article-markdown", "token": "building-channels", "label": "Building Channels", "rank": 3, "stateId": "published", "parentToken": "curator-handbook"},

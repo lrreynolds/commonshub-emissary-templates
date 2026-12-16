@@ -4,6 +4,12 @@ The version number is part of the theme's name, so you can see which version a s
 
 A server shows the new number after it restarts. Communities that already added their starter pages keep the pages they have.
 
+## v0.5 (15 December 2026)
+
+- Fixed: "Add the Starter Pages" stopped after the four public pages, because the handbook folders had no layout
+- The community description can now be up to 1,000 characters instead of 100
+- Fixed a typo in the theme's description
+
 ## v0.4 (15 December 2026)
 
 - The version number now appears in the theme's name

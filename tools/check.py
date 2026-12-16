@@ -55,6 +55,7 @@ for page in theme["startupStreams"]:
         check("anonymous" not in page, f"{token}: a handbook page must not be public")
     if page["templateId"] == "commonshub-handbook":
         check("anonymous" not in page, "The handbook must not be public")
+        check(page.get("data.format") in ("CARDS", "TABLE", "COLUMNS"), f"{token}: a folder needs data.format, or Emissary stops adding pages")
     else:
         check((THEME / "content" / f"{token}.md").is_file(), f"Missing content/{token}.md")
     seen[token] = page
