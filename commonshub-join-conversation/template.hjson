@@ -26,7 +26,7 @@
             "label": "[Headline: what people are talking about]",
             "summary": "[Lead-in: what started the discussion, in one or two sentences.]",
             "content.format": "EDITORJS",
-            "content.raw": "{\"blocks\":[{\"type\":\"image\",\"data\":{\"file\":{\"url\":\"\"},\"caption\":\"\",\"withBorder\":false,\"withBackground\":false,\"stretched\":false}},{\"type\":\"header\",\"data\":{\"text\":\"[The question people are discussing]\",\"level\":2}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[What's been said so far. Sum up more than one point of view, fairly.]\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"<b>[What's still missing: the experience or view you'd like to hear.]</b>\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"Join the discussion [select the first three words and add the link]. Comments are reviewed before they appear.\"}}]}",
+            "content.raw": "{\"blocks\":[{\"type\":\"image\",\"data\":{\"file\":{\"url\":\"\"},\"caption\":\"\",\"withBorder\":false,\"withBackground\":false,\"stretched\":false}},{\"type\":\"header\",\"data\":{\"text\":\"[The question people are discussing]\",\"level\":2}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[What's been said so far. Sum up more than one point of view, fairly.]\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"<b>[What's still missing: the experience or view you'd like to hear.]</b>\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"Join the discussion [select the first three words and add the link]. Comments may be reviewed before they appear.\"}}]}",
             "data.width": "FULL"
           }
         },
