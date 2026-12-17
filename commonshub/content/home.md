@@ -1,17 +1,25 @@
-# Welcome to [COMMUNITY NAME]
+# Be part of the conversation
 
-[One or two sentences: what this community is about, and who it is for.]
+Curiosity brings us together. Find something worth exploring, share what you learn and help shape this community.
 
-## What you can do here
+## [Discover Together](/discover-together)
 
-- **Explore** the media library at [LINK TO YOUR HUB]. Search for a question and go straight to the moment someone answers it.
-- **Join the conversation** using the Mastodon or Bluesky account you already have.
-- **[Suggest a source](/suggest-a-source)** we should include.
+Explore featured questions, member discoveries and conversations worth joining.
 
-## Before you comment
+## Follow your curiosity
 
-Comments are text only and are reviewed before they appear. Please read our [Community Rules](/community-rules), and see [How We Moderate](/how-we-moderate) for what happens after you post.
+Open **Community Hub** in the menu and ask a question in your own words. Listen to the moments that interest you and explore other perspectives.
 
-## Who runs this
+## Share a discovery
 
-[Who you are, why you started this, and how to reach you.]
+Found something surprising or inspiring? Send your question, what you discovered and a Watch or Explore link to **[COMMUNITY CONTACT]**. Your discovery could become a featured exploration.
+
+## [Suggest a source](/suggest-a-source)
+
+Know a voice, program or collection that belongs in our library? Tell us about it.
+
+## Help shape our community
+
+Share your expertise, help find worthwhile media or volunteer to welcome new members. Contact **[COMMUNITY CONTACT]** to get involved.
+
+[Community Rules](/community-rules) · [How We Moderate](/how-we-moderate)
