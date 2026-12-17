@@ -4,6 +4,12 @@ The version number is part of the theme's name, so you can see which version a s
 
 A server shows the new number after it restarts. Communities that already added their starter pages keep the pages they have.
 
+## v0.14 (16 December 2026)
+
+- Private handbook card layouts with headings, icons and useful descriptions.
+- Discover Together cards show the article creation date, consistent with newest-first sorting and the edit list.
+- Navigation and sharing unchanged.
+
 ## v0.13 (16 December 2026)
 
 - Welcome focuses on participation; Get Involved becomes a compatibility link.
