@@ -8,6 +8,7 @@ A server shows the new number after it restarts. Communities that already added 
 
 - Welcome focuses on participation; Get Involved becomes a compatibility link.
 - Group rules and moderation under Info, and visible handbooks under Team, in both navigation layouts.
+- Discover Together cards are ordinary links, so a wrong address shows an error instead of nothing.
 - Clarify moderation and source suggestions without promising unverified synchronization or response times.
 
 ## v0.12 (16 December 2026)

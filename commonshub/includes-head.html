@@ -46,11 +46,13 @@
 	<style>{{- $stylesheet |css -}}</style>
 {{- end -}}
 
-<style>
-.ch-nav-group { position: relative; flex: 0 0 auto; }
-.ch-nav-group summary { cursor: pointer; padding: .65rem; list-style: none; }
-.ch-nav-group summary::-webkit-details-marker { display: none; }
-.ch-nav-links { display: flex; flex-direction: column; padding: .25rem; border: 1px solid currentColor; border-radius: .5rem; }
-nav .ch-nav-links { background: Canvas; color: CanvasText; }
-.nav-menu-panel .ch-nav-links { margin-inline: .75rem; }
-</style>
+<!-- Closes the Info and Team menus on a click elsewhere, or on Escape -->
+<script>
+	function hubCloseMenus(except) {
+		document.querySelectorAll("nav details.ch-nav-group[open]").forEach(function (menu) {
+			if (!except || !menu.contains(except)) { menu.open = false; }
+		});
+	}
+	document.addEventListener("click", function (event) { hubCloseMenus(event.target); });
+	document.addEventListener("keydown", function (event) { if (event.key === "Escape") { hubCloseMenus(); } });
+</script>

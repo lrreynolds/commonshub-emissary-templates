@@ -15,7 +15,7 @@
 
 	{{- range .Children.ByCreateDate.Reverse.Slice -}}
 		<article class="h-entry">
-			<a class="block card text-nocolor padding-sm" href="/{{.Token}}" hx-boost="true">
+			<a class="block card text-nocolor padding-sm" href="/{{.Token}}">
 				{{- if ne "" .IconURL -}}
 					<picture class="picture aspect-16-9">
 						<img class="u-photo" style="height:100%; object-fit:cover;" loading="lazy" alt="" src="{{.IconURL}}.webp?width=800&height=450">

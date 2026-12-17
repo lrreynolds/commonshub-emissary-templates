@@ -30,25 +30,45 @@
 				<a href="{{$hubURL}}" class="nav-item"><span class="label">Community Hub</span></a>
 			{{- end -}}
 			{{- range $navigation -}}
-{{- if not (or (eq .Token "community-rules") (eq .Token "how-we-moderate") (eq .Token "suggest-a-source") (eq .Token "get-involved") (eq .Token "handbook") (eq .Token "curator-handbook")) -}}
+				{{- if not (or (eq .Token "community-rules") (eq .Token "how-we-moderate") (eq .Token "suggest-a-source") (eq .Token "get-involved") (eq .Token "handbook") (eq .Token "curator-handbook")) -}}
 				<a href="/{{.Token}}" id="nav-{{.StreamID}}" class="nav-item turboclick" aria-label="{{.Label}}">
 					<span class="label">{{.Label}}</span>
 				</a>
 			{{- end -}}{{- end -}}
-{{- $hasInfo := false -}}
-{{- range $navigation -}}{{- if or (eq .Token "community-rules") (eq .Token "how-we-moderate") -}}{{- $hasInfo = true -}}{{- end -}}{{- end -}}
-{{- if $hasInfo -}}
-<details class="ch-nav-group"><summary aria-label="Info">ⓘ</summary><div class="ch-nav-links">
-{{- range $navigation -}}{{- if or (eq .Token "community-rules") (eq .Token "how-we-moderate") -}}<a class="nav-item turboclick" href="/{{.Token}}">{{.Label}}</a>{{- end -}}{{- end -}}
-</div></details>{{- end -}}
-{{- $hasTeam := false -}}
-{{- range $navigation -}}{{- if or (eq .Token "handbook") (eq .Token "curator-handbook") -}}{{- $hasTeam = true -}}{{- end -}}{{- end -}}
-{{- if $hasTeam -}}
-<details class="ch-nav-group"><summary aria-label="Team">Team</summary><div class="ch-nav-links">
-{{- range $navigation -}}{{- if or (eq .Token "handbook") (eq .Token "curator-handbook") -}}<a class="nav-item turboclick" href="/{{.Token}}">{{.Label}}</a>{{- end -}}{{- end -}}
-</div></details>{{- end -}}
 		{{- end -}}
 		</div>
+
+		<!-- Outside .nav-pages, which scrolls sideways and would cut off anything that opens below the bar -->
+		{{- if ne "STARTUP" .DomainStateID -}}
+			{{- $hasInfo := false -}}
+			{{- range $navigation -}}{{- if or (eq .Token "community-rules") (eq .Token "how-we-moderate") -}}{{- $hasInfo = true -}}{{- end -}}{{- end -}}
+			{{- if $hasInfo -}}
+				<details class="ch-nav-group" name="hub-menu">
+					<summary aria-label="Info">ⓘ</summary>
+					<div class="ch-nav-links">
+						{{- range $navigation -}}
+							{{- if or (eq .Token "community-rules") (eq .Token "how-we-moderate") -}}
+								<a class="nav-item turboclick" id="nav-{{.StreamID}}" href="/{{.Token}}"><span class="label">{{.Label}}</span></a>
+							{{- end -}}
+						{{- end -}}
+					</div>
+				</details>
+			{{- end -}}
+			{{- $hasTeam := false -}}
+			{{- range $navigation -}}{{- if or (eq .Token "handbook") (eq .Token "curator-handbook") -}}{{- $hasTeam = true -}}{{- end -}}{{- end -}}
+			{{- if $hasTeam -}}
+				<details class="ch-nav-group" name="hub-menu">
+					<summary aria-label="Team">Team</summary>
+					<div class="ch-nav-links">
+						{{- range $navigation -}}
+							{{- if or (eq .Token "handbook") (eq .Token "curator-handbook") -}}
+								<a class="nav-item turboclick" id="nav-{{.StreamID}}" href="/{{.Token}}"><span class="label">{{.Label}}</span></a>
+							{{- end -}}
+						{{- end -}}
+					</div>
+				</details>
+			{{- end -}}
+		{{- end -}}
 
 		<span class="spacer"></span>
 
@@ -151,24 +171,40 @@
 				<a href="{{$hubURL}}" class="nav-menu-item"><span class="label">Community Hub</span></a>
 			{{- end -}}
 			{{- range $navigation -}}
-{{- if not (or (eq .Token "community-rules") (eq .Token "how-we-moderate") (eq .Token "suggest-a-source") (eq .Token "get-involved") (eq .Token "handbook") (eq .Token "curator-handbook")) -}}
+				{{- if not (or (eq .Token "community-rules") (eq .Token "how-we-moderate") (eq .Token "suggest-a-source") (eq .Token "get-involved") (eq .Token "handbook") (eq .Token "curator-handbook")) -}}
 				{{- $isCurrent := eq $navigationID .StreamID -}}
 				<a href="/{{.Token}}" class="nav-menu-item turboclick{{if $isCurrent}} selected{{end}}" aria-current="{{if $isCurrent}}page{{else}}false{{end}}">
 					<span class="label">{{.Label}}</span>
 				</a>
 			{{- end -}}{{- end -}}
-{{- $hasInfo := false -}}
-{{- range $navigation -}}{{- if or (eq .Token "community-rules") (eq .Token "how-we-moderate") -}}{{- $hasInfo = true -}}{{- end -}}{{- end -}}
-{{- if $hasInfo -}}
-<details class="ch-nav-group"><summary aria-label="Info">ⓘ</summary><div class="ch-nav-links">
-{{- range $navigation -}}{{- if or (eq .Token "community-rules") (eq .Token "how-we-moderate") -}}<a class="nav-menu-item turboclick" href="/{{.Token}}">{{.Label}}</a>{{- end -}}{{- end -}}
-</div></details>{{- end -}}
-{{- $hasTeam := false -}}
-{{- range $navigation -}}{{- if or (eq .Token "handbook") (eq .Token "curator-handbook") -}}{{- $hasTeam = true -}}{{- end -}}{{- end -}}
-{{- if $hasTeam -}}
-<details class="ch-nav-group"><summary aria-label="Team">Team</summary><div class="ch-nav-links">
-{{- range $navigation -}}{{- if or (eq .Token "handbook") (eq .Token "curator-handbook") -}}<a class="nav-menu-item turboclick" href="/{{.Token}}">{{.Label}}</a>{{- end -}}{{- end -}}
-</div></details>{{- end -}}
+			{{- $hasInfo := false -}}
+			{{- range $navigation -}}{{- if or (eq .Token "community-rules") (eq .Token "how-we-moderate") -}}{{- $hasInfo = true -}}{{- end -}}{{- end -}}
+			{{- if $hasInfo -}}
+				<details class="ch-nav-group">
+					<summary aria-label="Info">Info</summary>
+					<div class="ch-nav-links">
+						{{- range $navigation -}}
+							{{- if or (eq .Token "community-rules") (eq .Token "how-we-moderate") -}}
+								<a class="nav-menu-item turboclick" href="/{{.Token}}"><span class="label">{{.Label}}</span></a>
+							{{- end -}}
+						{{- end -}}
+					</div>
+				</details>
+			{{- end -}}
+			{{- $hasTeam := false -}}
+			{{- range $navigation -}}{{- if or (eq .Token "handbook") (eq .Token "curator-handbook") -}}{{- $hasTeam = true -}}{{- end -}}{{- end -}}
+			{{- if $hasTeam -}}
+				<details class="ch-nav-group">
+					<summary aria-label="Team">Team</summary>
+					<div class="ch-nav-links">
+						{{- range $navigation -}}
+							{{- if or (eq .Token "handbook") (eq .Token "curator-handbook") -}}
+								<a class="nav-menu-item turboclick" href="/{{.Token}}"><span class="label">{{.Label}}</span></a>
+							{{- end -}}
+						{{- end -}}
+					</div>
+				</details>
+			{{- end -}}
 		{{- end -}}
 
 		<!-- The bar's account links. On a phone, a section with a menu page opens that menu first -->
