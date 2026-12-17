@@ -4,6 +4,11 @@ The version number is part of the theme's name, so you can see which version a s
 
 A server shows the new number after it restarts. Communities that already added their starter pages keep the pages they have.
 
+## v0.15 (17 December 2026)
+
+- Polish Discover Together with equal-height cards, edge-to-edge 16:9 images, tighter date spacing and stronger headlines.
+- Responsive grid and reduced-motion support; navigation and article content unchanged.
+
 ## v0.14 (16 December 2026)
 
 - Private handbook card layouts with headings, icons and useful descriptions.
