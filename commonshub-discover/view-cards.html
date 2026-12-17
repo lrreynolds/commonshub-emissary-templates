@@ -21,6 +21,7 @@
 						<img class="u-photo" style="height:100%; object-fit:cover;" loading="lazy" alt="" src="{{.IconURL}}.webp?width=800&height=450">
 					</picture>
 				{{- end -}}
+				<div class="text-sm margin-top-sm">{{.CreateDate | shortDate}}</div>
 				<h3 class="p-name">{{.Label}}</h3>
 				<p class="p-summary">{{.Summary}}</p>
 			</a>
