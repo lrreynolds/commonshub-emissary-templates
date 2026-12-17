@@ -52,6 +52,8 @@ ACTION = re.compile(r"\{\{.*?\}\}", re.DOTALL)
 TAG = re.compile(r"<[a-zA-Z](?:\{\{.*?\}\}|\"(?:\{\{.*?\}\}|[^\"])*\"|'(?:\{\{.*?\}\}|[^'])*'|[^>\"'])*>", re.DOTALL)
 for file in sorted(THEME.glob("*.html")) + sorted(ROOT.glob("commonshub-*/*.html")):
     html = re.sub(r"<!--.*?-->", "", file.read_text(encoding="utf-8"), flags=re.DOTALL)
+    for action in ACTION.findall(html):
+        check("<" not in action, f"{file.name}: {action} has an opening angle bracket, which Emissary takes for an HTML tag")
     for tag in TAG.findall(html):
         for action in ACTION.findall(tag):
             check('"' not in action and "'" not in action, f"{file.name}: move the quotes in {action} out of the HTML tag, or Emissary can't load the theme")

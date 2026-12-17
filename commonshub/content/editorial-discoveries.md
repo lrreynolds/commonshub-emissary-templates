@@ -18,7 +18,7 @@ Publishing and sharing are two separate steps. **An article isn't public until b
 4. **Publish it.** Choose Publish. Visitors still can't see it.
 5. **Share it.** An owner opens the article's Sharing tab, chooses Share with Everyone, and saves.
 6. **Test it.** Open the article in a private browser window, signed out. If you can't see it, go back to step 5.
-7. **See it in the folder.** The newest article comes first, and the card uses the first picture you uploaded to that article.
+7. **See it in the folder.** The newest article comes first, and the card shows the first picture in the published article. To change it, replace the picture in the article and publish again.
 
 To take an article down, change its sharing back so it's no longer shared with everyone.
 

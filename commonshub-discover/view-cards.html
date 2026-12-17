@@ -1,6 +1,10 @@
-<!-- Emissary's own card view expects an attachment's ID in IconURL, but set-thumbnail stores a full address.
-     This one uses the address, and puts the newest article first. It sorts by the date an article was
-     created, because Emissary records a publish date only for items it sends to followers. -->
+<!-- The card's picture is the first image in the published article, read from its HTML each time the page is
+     drawn. IconURL is not used: set-thumbnail fills it from the article's oldest upload, and replacing an image
+     in the editor adds an upload without removing the old one, so IconURL keeps the original picture.
+     Drafts are stored separately, so an unpublished change never shows here.
+
+     The newest article comes first. It sorts by the date an article was created, because Emissary records a
+     publish date only for items it sends to followers. -->
 {{- $hasTitle := false -}}
 {{- range .ListWidgetsByLocation "TOP" -}}
 	{{- if eq "title" .Type -}}{{- $hasTitle = true -}}{{- end -}}
@@ -26,12 +30,35 @@
 </style>
 <div class="ch-discover-grid">
 
+	<!-- RULE: never write an opening angle bracket inside a template action. Emissary shrinks this file as HTML
+	     before it reads the actions, and would take it for a tag. 60 is that bracket's character code. -->
+	{{- $imageTag := printf "%cimg " 60 -}}
+
 	{{- range .Children.ByCreateDate.Reverse.Slice -}}
+
+		<!-- Find the first image that has an address -->
+		{{- $picture := "" -}}
+		{{- range $position, $piece := split .ContentHTML $imageTag -}}
+			{{- if and (gt $position 0) (eq "" $picture) -}}
+				{{- $attributes := index (split (print $piece ">") ">") 0 -}}
+				{{- range $part, $value := split (print " " $attributes) " src=\"" -}}
+					{{- if eq 1 $part -}}
+						{{- $picture = index (split (print $value "\"") "\"") 0 -}}
+					{{- end -}}
+				{{- end -}}
+			{{- end -}}
+		{{- end -}}
+
+		<!-- Emissary resizes its own uploads. An image from anywhere else is used as it is. -->
+		{{- if gt (len (split $picture "/attachments/")) 1 -}}
+			{{- $picture = print (index (split $picture "?") 0) ".webp?width=800&height=450" -}}
+		{{- end -}}
+
 		<article class="h-entry">
 			<a class="card text-nocolor ch-discover-card" href="/{{.Token}}">
-				{{- if ne "" .IconURL -}}
+				{{- if ne "" $picture -}}
 					<picture class="picture aspect-16-9">
-						<img class="u-photo" style="height:100%; object-fit:cover;" loading="lazy" alt="" src="{{.IconURL}}.webp?width=800&height=450">
+						<img class="u-photo" style="height:100%; object-fit:cover;" loading="lazy" alt="" src="{{$picture}}">
 					</picture>
 				{{- end -}}
 				<div class="ch-discover-copy"><div class="ch-discover-date">{{.CreateDate | shortDate}}</div>
