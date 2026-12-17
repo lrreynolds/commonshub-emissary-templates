@@ -2,7 +2,7 @@
 
 Know a video channel, podcast, newsletter or blog that belongs here? We'd like to hear about it, especially if it's a voice most people haven't come across.
 
-## What to send
+## Tell us about your recommendation
 
 1. The name and a link
 2. Who is behind it, if you know
@@ -22,7 +22,7 @@ We don't have to agree with a source to include it.
 
 ## What happens next
 
-Our curators will look at it, and someone will reply within [TIME]. We can't add everything. If we say no, we'll try to tell you why.
+Our curators will review your suggestion. We can't add everything, but every recommendation helps us understand what matters to our community.
 
 ## Something wrong with a source we have?
 
