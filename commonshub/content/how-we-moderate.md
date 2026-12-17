@@ -1,6 +1,6 @@
 # How We Moderate
 
-**Every comment is reviewed before it appears here.** We aim to do that within [TIME, for example: one day]. We are [volunteers / a small team], so it sometimes takes longer.
+**Media discussions are moderated to keep them constructive.** Comments may require review before appearing in the Community Hub. We aim to do that within [TIME, for example: one day]. We are [volunteers / a small team], so it sometimes takes longer.
 
 ## What we look for
 
@@ -10,8 +10,7 @@ We check comments against our [Community Rules](/community-rules). We don't hide
 
 When you comment with a Mastodon or Bluesky account, your comment is also public on that network. We decide only what appears on this site. If we don't show your comment, it may still be visible from your own account.
 
-- **Edited comments** are reviewed again.
-- **Deleted comments** are removed from this site once we receive the deletion.
+Changes made on another network may not reach us immediately. Contact us if a comment needs correcting or removing.
 
 ## If you think we got it wrong
 
