@@ -4,6 +4,12 @@ The version number is part of the theme's name, so you can see which version a s
 
 A server shows the new number after it restarts. Communities that already added their starter pages keep the pages they have.
 
+## v0.13 (16 December 2026)
+
+- Welcome focuses on participation; Get Involved becomes a compatibility link.
+- Group rules and moderation under Info, and visible handbooks under Team, in both navigation layouts.
+- Clarify moderation and source suggestions without promising unverified synchronization or response times.
+
 ## v0.12 (16 December 2026)
 
 - Fixed: Discover Together now really shows the newest article first, and its list shows the right date instead of Jan 1, 1970
