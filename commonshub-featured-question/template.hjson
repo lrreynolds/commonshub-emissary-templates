@@ -8,7 +8,7 @@
   ],
   "category": "Community",
   "label": "Featured Question",
-  "description": "Illustrated question with a selected media moment.",
+  "description": "A question, a picture, and one great moment to watch.",
   "icon": "article",
   "containedBy": [
     "folder"
@@ -23,9 +23,10 @@
         {
           "do": "set-data",
           "values": {
-            "label": "New Featured Question",
+            "label": "[Headline: what this is about, in a few words]",
+            "summary": "[Lead-in: one or two sentences that make someone curious enough to keep reading.]",
             "content.format": "EDITORJS",
-            "content.raw": "{\"blocks\":[{\"type\":\"header\",\"data\":{\"text\":\"Today's question\",\"level\":2}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[Enter the tested search question]\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[Introduce the topic and why it matters]\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[Link Watch & Explore to the selected Commonshub moment]\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[Invite readers to share their perspectives]\"}}]}",
+            "content.raw": "{\"blocks\":[{\"type\":\"image\",\"data\":{\"file\":{\"url\":\"\"},\"caption\":\"\",\"withBorder\":false,\"withBackground\":false,\"stretched\":false}},{\"type\":\"header\",\"data\":{\"text\":\"[The question, worded the way you searched for it]\",\"level\":2}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[Why it matters, and who you hear from. Name two or three of the people featured.]\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"<b>[Point to one moment: Listen to NAME talk about WHAT.]</b>\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"Watch this moment [select the first three words and add the link] and explore what others have to say.\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[Ask readers something they can answer from their own life.] We invite you to join the conversation.\"}}]}",
             "data.width": "FULL"
           }
         },
@@ -39,6 +40,42 @@
         {
           "do": "forward-to",
           "url": "/{{.StreamID}}/edit"
+        }
+      ]
+    },
+    "promote-draft": {
+      "roles": [
+        "author",
+        "editor"
+      ],
+      "steps": [
+        {
+          "do": "as-confirmation",
+          "title": "Promote this Draft?",
+          "message": "The live page will be replaced with this content.",
+          "submit": "Promote"
+        },
+        {
+          "do": "promote-draft"
+        },
+        {
+          "do": "set-thumbnail",
+          "path": "iconUrl",
+          "category": "image"
+        },
+        {
+          "do": "save-and-publish",
+          "state": "published"
+        },
+        {
+          "do": "search-index"
+        },
+        {
+          "do": "refresh-page"
+        },
+        {
+          "do": "forward-to",
+          "url": "/{{.Token}}"
         }
       ]
     }

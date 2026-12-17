@@ -183,3 +183,11 @@ textarea:not(.code) {
 		display: none;
 	}
 }
+
+/* The editor's Select an Image button, which is white in both modes otherwise */
+.codex-editor .cdx-button {
+	background-color: var(--gray10);
+	border: dashed 1px var(--gray40);
+	box-shadow: none;
+	color: var(--text-color, inherit);
+}

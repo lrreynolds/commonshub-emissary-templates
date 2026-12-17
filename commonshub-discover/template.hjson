@@ -1,0 +1,42 @@
+{
+  "templateId": "commonshub-discover",
+  "templateRole": "folder",
+  "category": "Community",
+  "model": "Stream",
+  "containedBy": [
+    "top"
+  ],
+  "extends": [
+    "folder"
+  ],
+  "label": "Discover Together",
+  "description": "Featured questions and discoveries, shown as picture cards with the newest first.",
+  "icon": "folder",
+  "childSortType": "rank",
+  "childSortDirection": "ASC",
+  "actions": {
+    "create": {
+      "roles": [
+        "author",
+        "editor"
+      ],
+      "steps": [
+        {
+          "do": "set-data",
+          "values": {
+            "label": "Discover Together",
+            "summary": "Featured questions, member discoveries and conversations worth joining.",
+            "data.format": "CARDS"
+          }
+        },
+        {
+          "do": "save-and-publish"
+        },
+        {
+          "do": "forward-to",
+          "url": "/{{.StreamID}}"
+        }
+      ]
+    }
+  }
+}

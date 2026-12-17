@@ -5,7 +5,7 @@
   ],
   "isVisible": true,
   "category": "Community",
-  "label": "Commonshub Community v0.10",
+  "label": "Commonshub Community v0.11",
   "description": "A media community with starter groups, public community rules, and private handbooks for moderators and curators.",
   "rank": 10,
   "schema": {
@@ -235,7 +235,7 @@
       "summary": "Recommendations, community news and opportunities to take part."
     },
     {
-      "templateId": "folder",
+      "templateId": "commonshub-discover",
       "token": "discover-together",
       "label": "Discover Together",
       "rank": 3,

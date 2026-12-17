@@ -1,0 +1,29 @@
+<!-- Emissary's own card view expects an attachment's ID in IconURL, but set-thumbnail stores a full address.
+     This one uses the address, and puts the newest article first. -->
+{{- $hasTitle := false -}}
+{{- range .ListWidgetsByLocation "TOP" -}}
+	{{- if eq "title" .Type -}}{{- $hasTitle = true -}}{{- end -}}
+{{- end -}}
+{{- if not $hasTitle -}}
+	<h1 style="margin-top:0px;">{{.Label}}</h1>
+	{{- if ne "" .Summary -}}
+		<div class="margin-bottom-lg">{{.Summary}}</div>
+	{{- end -}}
+{{- end -}}
+<div class="cols-3">
+
+	{{- range .Children.ByPublishDate.Reverse.Slice -}}
+		<article class="h-entry">
+			<a class="block card text-nocolor padding-sm" href="/{{.Token}}" hx-boost="true">
+				{{- if ne "" .IconURL -}}
+					<picture class="picture aspect-16-9">
+						<img class="u-photo" style="height:100%; object-fit:cover;" loading="lazy" alt="" src="{{.IconURL}}.webp?width=800&height=450">
+					</picture>
+				{{- end -}}
+				<h3 class="p-name">{{.Label}}</h3>
+				<p class="p-summary">{{.Summary}}</p>
+			</a>
+		</article>
+	{{- end -}}
+
+</div>

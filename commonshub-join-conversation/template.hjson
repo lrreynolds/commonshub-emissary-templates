@@ -1,14 +1,14 @@
 {
   "templateId": "commonshub-join-conversation",
   "extends": [
-    "article-editorjs"
+    "commonshub-featured-question"
   ],
   "tagPaths": [
     "data.tags"
   ],
   "category": "Community",
   "label": "Join the Conversation",
-  "description": "Highlight a worthwhile existing discussion.",
+  "description": "Invite people into a discussion that's worth their time.",
   "icon": "article",
   "containedBy": [
     "folder"
@@ -23,9 +23,10 @@
         {
           "do": "set-data",
           "values": {
-            "label": "New Join the Conversation",
+            "label": "[Headline: what people are talking about]",
+            "summary": "[Lead-in: what started the discussion, in one or two sentences.]",
             "content.format": "EDITORJS",
-            "content.raw": "{\"blocks\":[{\"type\":\"header\",\"data\":{\"text\":\"Join the conversation\",\"level\":2}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[Introduce the discussion and why it matters]\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[Link to the relevant media moment or public discussion]\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[Invite a constructive contribution]\"}}]}",
+            "content.raw": "{\"blocks\":[{\"type\":\"image\",\"data\":{\"file\":{\"url\":\"\"},\"caption\":\"\",\"withBorder\":false,\"withBackground\":false,\"stretched\":false}},{\"type\":\"header\",\"data\":{\"text\":\"[The question people are discussing]\",\"level\":2}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[What's been said so far. Sum up more than one point of view, fairly.]\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"<b>[What's still missing: the experience or view you'd like to hear.]</b>\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"Join the discussion [select the first three words and add the link]. Comments are reviewed before they appear.\"}}]}",
             "data.width": "FULL"
           }
         },

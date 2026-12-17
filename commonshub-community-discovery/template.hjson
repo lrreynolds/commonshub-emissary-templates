@@ -1,14 +1,14 @@
 {
   "templateId": "commonshub-community-discovery",
   "extends": [
-    "article-editorjs"
+    "commonshub-featured-question"
   ],
   "tagPaths": [
     "data.tags"
   ],
   "category": "Community",
   "label": "Community Discovery",
-  "description": "Publish an approved member discovery.",
+  "description": "Something a member found in the library, shared with their permission.",
   "icon": "article",
   "containedBy": [
     "folder"
@@ -23,9 +23,10 @@
         {
           "do": "set-data",
           "values": {
-            "label": "New Community Discovery",
+            "label": "[Headline: what they discovered]",
+            "summary": "[Lead-in: who found it and why it stood out, in one or two sentences.]",
             "content.format": "EDITORJS",
-            "content.raw": "{\"blocks\":[{\"type\":\"header\",\"data\":{\"text\":\"What we discovered\",\"level\":2}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[Credit the contributor with permission]\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[What question did they ask?]\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[What did they discover?]\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[Link to the Watch or Explore URL]\"}}]}",
+            "content.raw": "{\"blocks\":[{\"type\":\"image\",\"data\":{\"file\":{\"url\":\"\"},\"caption\":\"\",\"withBorder\":false,\"withBackground\":false,\"stretched\":false}},{\"type\":\"header\",\"data\":{\"text\":\"[The question they asked]\",\"level\":2}},{\"type\":\"paragraph\",\"data\":{\"text\":\"[What they were looking for, and what they found instead or as well.]\"}},{\"type\":\"quote\",\"data\":{\"text\":\"[A sentence or two in their own words]\",\"caption\":\"\",\"alignment\":\"left\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"<i>[Their name, as they want it shown]</i>\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"Watch what they found [select the first four words and add the link].\"}},{\"type\":\"paragraph\",\"data\":{\"text\":\"Found something worth sharing? Send it to [COMMUNITY CONTACT] and it could be featured here.\"}}]}",
             "data.width": "FULL"
           }
         },

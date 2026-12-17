@@ -1,0 +1,48 @@
+<div class="page h-entry" data-navigation-id="{{.NavigationID}}" script="init send SelectNav(id:my @data-navigation-id)">
+
+	<link rel="stylesheet" href="/.templates/article-base/stylesheet"/>
+
+	<!-- Custom stylesheet (if defined) -->
+	{{- $stylesheet := .Data "stylesheet" | string -}}
+	{{- if ne "" $stylesheet -}}
+		<style>{{ $stylesheet | css }}</style>
+	{{- end -}}
+
+	<article class="content margin-bottom">
+		{{- .Widgets "LEFT" -}}
+		<div class="content-main">
+			<div class="layout-{{.Data `width`}}">
+				<!-- The headline and lead-in, unless the editor already added a Title Block in Layout -->
+				{{- $hasTitle := false -}}
+				{{- range .ListWidgetsByLocation "TOP" -}}
+					{{- if eq "title" .Type -}}{{- $hasTitle = true -}}{{- end -}}
+				{{- end -}}
+				{{- if not $hasTitle -}}
+					<h1 class="p-name" style="margin-top:0px;">{{.Label}}</h1>
+					{{- if ne "" .Summary -}}
+						<div class="p-summary margin-bottom">{{.Summary}}</div>
+					{{- end -}}
+				{{- end -}}
+				{{- .Widgets "TOP" -}}
+				<div class="e-content">{{- .ContentHTML -}}</div>
+				{{- .Widgets "BOTTOM" -}}
+			</div>
+		</div>
+		{{- .Widgets "RIGHT" -}}
+	</article>
+
+	{{- if .UserCan "edit" -}}
+		<div class="action top right">
+			<a class="text-xs button secondary" href="/{{.StreamID}}/edit">Edit {{icon "chevron-right"}}</a>
+		</div>
+	{{- end -}}
+
+	<div 
+		hx-get="/{{.StreamID}}" 
+		hx-trigger="refreshPage from:window"
+		hx-target="main"
+		hx-swap="innerHTML"
+		hx-push-url="false">
+	</div>
+	
+</div>

@@ -1,0 +1,18 @@
+<div class="page flex-column framed">
+
+	{{- template "edit-menubar" . -}}
+
+	<!-- The headline and lead-in, shown where they appear on the page. They open the same form as Info. -->
+	<div class="clickable margin-bottom" style="max-width:650px; margin-left:clamp(0px, calc((100vw - 650px) * 100), 50px);" role="button" tabindex="0" hx-get="/{{.StreamID}}/properties">
+		<h1 style="margin-top:0px;">{{.Label}}</h1>
+		<div>{{.Summary}}</div>
+		<div class="text-sm link margin-top-sm">{{icon "edit"}} Change the headline and lead-in</div>
+	</div>
+
+	{{template "editor" . }}
+	
+</div>
+
+<form id="saveForm" hx-post="/{{.StreamID}}/editor" hx-swap="none" hx-push-url="false" hx-request='{"timeout":30000}'>
+	<input id="saveFormContent" type="hidden" name="content" value="{{.ContentRaw}}">
+</form>

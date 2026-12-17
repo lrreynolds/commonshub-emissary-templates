@@ -4,6 +4,13 @@ The version number is part of the theme's name, so you can see which version a s
 
 A server shows the new number after it restarts. Communities that already added their starter pages keep the pages they have.
 
+## v0.11 (16 December 2026)
+
+- Fuller article starters: a headline and lead-in, a place for a picture, the question, one moment to watch, and an invitation
+- The headline and lead-in show on the page without adding a Title Block, and can be changed by clicking them in the editor
+- New Discover Together folder type: picture cards, newest first
+- Existing communities: add a Discover Together folder and move to it by hand. Articles already written keep their text
+
 ## v0.10 (16 December 2026)
 
 - Discover Together public card archive and three reusable visual-editor article starters.

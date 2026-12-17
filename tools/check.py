@@ -50,7 +50,7 @@ if version and newest:
 # capital letters inside a tag. {{if $icon}} is safe there; {{if ne "" $icon}} is not.
 ACTION = re.compile(r"\{\{.*?\}\}", re.DOTALL)
 TAG = re.compile(r"<[a-zA-Z](?:\{\{.*?\}\}|\"(?:\{\{.*?\}\}|[^\"])*\"|'(?:\{\{.*?\}\}|[^'])*'|[^>\"'])*>", re.DOTALL)
-for file in sorted(THEME.glob("*.html")) + sorted(HANDBOOK.glob("*.html")):
+for file in sorted(THEME.glob("*.html")) + sorted(ROOT.glob("commonshub-*/*.html")):
     html = re.sub(r"<!--.*?-->", "", file.read_text(encoding="utf-8"), flags=re.DOTALL)
     for tag in TAG.findall(html):
         for action in ACTION.findall(tag):
@@ -69,7 +69,7 @@ for page in theme["startupStreams"]:
     if parent:
         check(parent in seen, f"{token}: its parent {parent!r} must be listed before it")
         check("anonymous" not in page, f"{token}: a handbook page must not be public")
-    if page["templateId"] == "folder":
+    if page["templateId"] in ("folder", "commonshub-discover"):
         check(page.get("data.format") in ("CARDS", "TABLE", "COLUMNS"), f"{token}: a folder needs data.format")
     elif page["templateId"] == "commonshub-handbook":
         check("anonymous" not in page, "The handbook must not be public")
@@ -93,11 +93,12 @@ for who, path in theme["startupDefaultPages"].items():
 # Article starters: every other template folder in this repository
 for file in sorted(ROOT.glob("commonshub-*/template.hjson")):
     name = file.parent.name
-    if file.parent == HANDBOOK:
-        continue
     starter = load(file)
     check(starter.get("templateId") == name, f"{name}: templateId must match the folder's name")
-    check(starter.get("extends") == ["article-editorjs"], f"{name}: must extend article-editorjs")
+    if starter.get("templateRole") == "folder":
+        check(starter.get("extends") == ["folder"], f"{name}: must extend folder")
+        continue
+    check(starter.get("extends") in (["article-editorjs"], ["commonshub-featured-question"]), f"{name}: must extend article-editorjs or commonshub-featured-question")
     check(starter.get("tagPaths") == ["data.tags"], f"{name}: needs tagPaths, or Emissary ignores its hashtags")
     for step in starter.get("actions", {}).get("create", {}).get("steps", []):
         if step.get("do") == "set-state":
