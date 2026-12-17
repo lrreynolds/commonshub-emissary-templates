@@ -1,0 +1,48 @@
+{{- $hasTitle := false -}}
+{{- range .ListWidgetsByLocation "TOP" -}}
+  {{- if eq "title" .Type -}}{{- $hasTitle = true -}}{{- end -}}
+{{- end -}}
+{{- if not $hasTitle -}}<h1>{{.Label}}</h1>{{- end -}}
+<p class="margin-bottom-lg">{{if eq .Token "curator-handbook"}}Practical resources for discovering media and encouraging thoughtful conversations.{{else}}Practical guidance for keeping our community welcoming and constructive.{{end}}</p>
+<div class="ch-handbook-grid">
+{{- range .Children.ByRank.Slice -}}
+<article><a class="block card text-nocolor ch-handbook-card" href="/{{.Token}}">
+{{- if eq .Token "first-week" -}}<span class="ch-handbook-icon" aria-hidden="true"><i class="bi bi-compass"></i></span>
+{{- else if eq .Token "moderation-guide" -}}<span class="ch-handbook-icon" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
+{{- else if eq .Token "reply-templates" -}}<span class="ch-handbook-icon" aria-hidden="true"><i class="bi bi-chat"></i></span>
+{{- else if eq .Token "serious-situations" -}}<span class="ch-handbook-icon" aria-hidden="true"><i class="bi bi-exclamation-triangle"></i></span>
+{{- else if eq .Token "working-together" -}}<span class="ch-handbook-icon" aria-hidden="true"><i class="bi bi-people"></i></span>
+{{- else if eq .Token "curator-start" -}}<span class="ch-handbook-icon" aria-hidden="true"><i class="bi bi-compass"></i></span>
+{{- else if eq .Token "choosing-sources" -}}<span class="ch-handbook-icon" aria-hidden="true"><i class="bi bi-search"></i></span>
+{{- else if eq .Token "building-channels" -}}<span class="ch-handbook-icon" aria-hidden="true"><i class="bi bi-collection-play"></i></span>
+{{- else if eq .Token "starting-conversations" -}}<span class="ch-handbook-icon" aria-hidden="true"><i class="bi bi-chat"></i></span>
+{{- else if eq .Token "curator-routine" -}}<span class="ch-handbook-icon" aria-hidden="true"><i class="bi bi-calendar"></i></span>
+{{- else if eq .Token "working-with-creators" -}}<span class="ch-handbook-icon" aria-hidden="true"><i class="bi bi-people"></i></span>
+{{- else if eq .Token "editorial-discoveries" -}}<span class="ch-handbook-icon" aria-hidden="true"><i class="bi bi-lightbulb"></i></span>
+{{- else -}}<span class="ch-handbook-icon" aria-hidden="true"><i class="bi bi-book"></i></span>{{- end -}}
+<h3>{{.Label}}</h3>
+{{- if .Summary -}}<p>{{.Summary}}</p>
+{{- else if eq .Token "first-week" -}}<p>Get oriented and learn your responsibilities.</p>
+{{- else if eq .Token "moderation-guide" -}}<p>Make consistent, fair moderation decisions.</p>
+{{- else if eq .Token "reply-templates" -}}<p>Respond constructively in common situations.</p>
+{{- else if eq .Token "serious-situations" -}}<p>Recognize problems that need escalation.</p>
+{{- else if eq .Token "working-together" -}}<p>Coordinate decisions and support one another.</p>
+{{- else if eq .Token "curator-start" -}}<p>Get started with your role as a curator.</p>
+{{- else if eq .Token "choosing-sources" -}}<p>Find credible, relevant voices and resources.</p>
+{{- else if eq .Token "building-channels" -}}<p>Organize media around meaningful topics.</p>
+{{- else if eq .Token "starting-conversations" -}}<p>Turn interesting moments into thoughtful discussions.</p>
+{{- else if eq .Token "curator-routine" -}}<p>Build a sustainable rhythm of discovery and review.</p>
+{{- else if eq .Token "working-with-creators" -}}<p>Respect creators and build productive relationships.</p>
+{{- else if eq .Token "editorial-discoveries" -}}<p>Publish featured questions and community discoveries.</p>
+{{- end -}}
+</a></article>
+{{- end -}}
+</div>
+<style>
+.ch-handbook-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1rem}
+.ch-handbook-card {padding:1.25rem;height:100%;box-sizing:border-box}
+.ch-handbook-card:hover,.ch-handbook-card:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+.ch-handbook-icon {font-size:1.6rem;display:block;margin-bottom:.65rem}
+.ch-handbook-card h3 {margin:.25rem 0 .5rem}
+.ch-handbook-card p {margin:0;opacity:.85}
+</style>
