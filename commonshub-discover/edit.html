@@ -1,0 +1,41 @@
+<div class="page h-item">
+
+	{{- template "edit-menubar" . -}}
+
+	<!-- The same order as the cards: newest first. There are no drag handles, because dragging wouldn't change that. -->
+	<table class="table">
+		<thead>
+			<tr>
+				<th>Article</th>
+				<th>Added</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			{{- if .UserCan "add-child" -}}
+				<tr hx-get="/{{.StreamID}}/add-child" role="button">
+					<td colspan="3" class="link bold">{{icon "add"}} Add Item</td>
+				</tr>
+			{{- end -}}
+			{{- range .Children.ByCreateDate.Reverse.Slice -}}
+				<tr class="h-entry">
+					<td><a href="/{{.Token}}">{{.Label}}</a></td>
+					<td class="nowrap">{{.CreateDate | shortDate}}</td>
+					<td class="nowrap align-right text-sm">
+						<a href="/{{.Token}}" class="button">See the page</a>
+						<a href="/{{.StreamID}}/edit" class="button">Edit</a>
+					</td>
+				</tr>
+			{{- end -}}
+		</tbody>
+	</table>
+
+	<div
+		hx-get="/{{.StreamID}}/edit"
+		hx-trigger="refreshPage from:window"
+		hx-target="main"
+		hx-swap="innerHTML"
+		hx-push-url="true">
+	</div>
+
+</div>

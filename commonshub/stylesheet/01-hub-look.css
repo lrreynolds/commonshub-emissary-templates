@@ -191,3 +191,21 @@ textarea:not(.code) {
 	box-shadow: none;
 	color: var(--text-color, inherit);
 }
+
+/* The article starters' editor is as wide as the finished page, with room on the left for the editor's + button */
+@media screen and (min-width: 768px) {
+	.article-starter-headline {
+		margin-left: 60px;
+		margin-right: 60px;
+	}
+
+	.article-starter #content-editor {
+		max-width: none !important;
+		width: 100%;
+	}
+
+	.article-starter .ce-block__content,
+	.article-starter .ce-toolbar__content {
+		max-width: calc(100% - 120px);
+	}
+}

@@ -4,6 +4,12 @@ The version number is part of the theme's name, so you can see which version a s
 
 A server shows the new number after it restarts. Communities that already added their starter pages keep the pages they have.
 
+## v0.12 (16 December 2026)
+
+- Fixed: Discover Together now really shows the newest article first, and its list shows the right date instead of Jan 1, 1970
+- The list has separate See the page and Edit buttons
+- The article starters' editor is as wide as the finished page
+
 ## v0.11 (16 December 2026)
 
 - Fuller article starters: a headline and lead-in, a place for a picture, the question, one moment to watch, and an invitation
